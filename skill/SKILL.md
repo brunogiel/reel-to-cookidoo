@@ -148,10 +148,17 @@ login por HTTP y después ~6 llamadas a la API.
     cuchara es speed `'soft'` y se imprime como `speed \uE002`.
   - **Varoma:** `temperature: { value: 'varoma' }`. Va en minúscula: `'Varoma'`
     → 400 y deja la receta a medio crear (borrala y volvé a correr).
-  - **`hints`** (el tip) a veces no persiste vía PATCH: verificalo en la UI y
-    pegalo a mano si falta.
-- Si el login headless falla (Cookidoo cambió el flujo CIAM), caé al
-  fallback A.
+  - **`hints`** (el tip) a veces no persiste vía PATCH: verificalo en la UI. Si
+    falta, no lo pegues a mano: poné el tip como **último paso, sin chip**, con
+    el texto empezando en `Tips:`. Ese paso sí persiste.
+- **Recetas sin foto:** pedí el GET JSON de cada receta propia (los IDs salen del
+  HTML de `/created-recipes/<idioma>`, 26 caracteres que empiezan con `01`). Si
+  `recipeContent.image` contiene `placeholder`, la receta no tiene foto: subila
+  con `image`.
+- Si el login headless falla, reintentá **una vez** antes de concluir que algo
+  cambió: «No pude extraer requestId» salió una vez al encadenar varios logins
+  seguidos y el segundo intento anduvo. Si falla de nuevo (Cookidoo cambió el
+  flujo CIAM), caé al fallback A.
 
 ## Fallback A — loader en una pestaña logueada
 Mismo resultado, pero corre dentro del navegador en vez de hacer el login.
